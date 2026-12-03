@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172554" />
+  <title>Agenda Escolar | Organize sua rotina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Agenda Escolar início">
+        <span class="brand-mark">A</span>
+        <span><strong>Agenda</strong><small>ESCOLAR</small></span>
+      </a>
+      <div class="profile">
+        <div class="avatar">ED</div>
+        <div><strong>Estudante Demo</strong><small>Minha rotina escolar</small></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="inicio"><span>▦</span> Visão geral</button>
+        <button class="nav-link" data-view="tarefas"><span>☷</span> Minhas atividades</button>
+        <button class="nav-link" data-view="concluidas"><span>✓</span> Concluídas</button>
+      </nav>
+      <div class="sidebar-tip">
+        <div class="tip-icon">✦</div>
+        <strong>Um passo de cada vez.</strong>
+        <p>Organize suas tarefas e tenha mais tranquilidade para estudar.</p>
+      </div>
+      <div class="sidebar-footer">PROJETO INTEGRADOR · 2026</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="todayLabel">SUA ORGANIZAÇÃO COMEÇA AQUI</div>
+          <h1 id="pageTitle">Bom dia! 👋</h1>
+          <p class="subheading" id="pageSubtitle">Veja o que precisa da sua atenção e organize sua semana.</p>
+        </div>
+        <button class="primary-btn" id="openModal"><span>＋</span> Nova atividade</button>
+      </header>
+
+      <section id="dashboardView">
+        <div class="welcome-card">
+          <div>
+            <span class="welcome-tag">AGENDA ESCOLAR</span>
+            <h2>Seus compromissos,<br><em>em um só lugar.</em></h2>
+            <p>Planeje suas atividades, acompanhe os prazos e mantenha sua rotina em dia.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-circle"></div><div class="art-card"><span>✓</span><b>Estudar</b><small>Seu próximo objetivo</small></div>
+            <div class="art-pencil">✎</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Resumo da sua rotina</h2><p>Um panorama das suas atividades.</p></div>
+          <span class="date-chip" id="dateChip"></span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Atividades cadastradas</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>Na sua agenda</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pendentes</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Precisam da sua atenção</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Concluídas</span><span class="stat-icon green">✓</span></div><strong id="doneCount">0</strong><small>Você está avançando!</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Para hoje</span><span class="stat-icon blue">▣</span></div><strong id="todayCount">0</strong><small>Com prazo nesta data</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel activities-panel">
+            <div class="panel-heading"><div><h2>Próximas atividades</h2><p>Não deixe nenhum prazo passar.</p></div><button class="text-btn" id="seeAll">Ver todas →</button></div>
+            <div id="upcomingList" class="activity-list"></div>
+          </section>
+          <section class="panel week-panel">
+            <div class="panel-heading"><div><h2>Seu progresso</h2><p>Atividades concluídas</p></div><span class="progress-emoji">✦</span></div>
+            <div class="progress-number"><strong id="progressPercent">0%</strong><span>do total</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p class="progress-caption" id="progressCaption">Cada atividade concluída é uma conquista.</p>
+            <div class="mini-note"><span>💡</span><p><b>Dica:</b> comece pelas atividades com prazo mais próximo. Assim, você evita deixar tudo para a última hora.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tasksView" class="hidden">
+        <div class="panel all-tasks-panel">
+          <div class="panel-heading tasks-heading"><div><h2 id="listTitle">Minhas atividades</h2><p>Cadastre, acompanhe e conclua suas tarefas.</p></div>
+            <div class="filters"><input id="searchInput" type="search" placeholder="Buscar atividade..." aria-label="Buscar atividade"><select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option><option>Prova</option><option>Trabalho</option><option>Tarefa</option><option>Estudo</option><option>Outro</option></select></div>
+          </div>
+          <div id="allTasksList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <footer class="footer">Agenda Escolar <span>•</span> Simplicidade para organizar, praticidade para aprender.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <form class="modal" id="taskForm">
+      <div class="modal-header"><div><span class="eyebrow">NOVA ANOTAÇÃO</span><h2>Adicionar atividade</h2></div><button type="button" class="close-btn" id="closeModal" aria-label="Fechar">×</button></div>
+      <label for="taskTitle">Nome da atividade</label>
+      <input id="taskTitle" name="title" placeholder="Ex.: Estudar para a prova de Matemática" maxlength="80" required>
+      <div class="form-row">
+        <div><label for="taskCategory">Categoria</label><select id="taskCategory" name="category"><option>Prova</option><option>Trabalho</option><option>Tarefa</option><option>Estudo</option><option>Outro</option></select></div>
+        <div><label for="taskDate">Data de entrega</label><input id="taskDate" name="date" type="date" required></div>
+      </div>
+      <label for="taskDescription">Observações <span class="optional">(opcional)</span></label>
+      <textarea id="taskDescription" name="description" rows="3" placeholder="Anote detalhes importantes..."></textarea>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancelar</button><button class="primary-btn" type="submit">Salvar atividade</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
